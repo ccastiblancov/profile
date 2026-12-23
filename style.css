@@ -1,86 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
+:root {
+  --gold: #8C770F;          /* Base pedida */
+  --amber: #A66A0D;         /* Análogo cálido */
+  --bronze: #6B5608;        /* Sombra cálida */
+  --olive: #587A14;         /* Análogo verde-oliva */
+  --cream: #FBF9F2;         /* Fondo claro */
+  --card: #FFFFFF;
+  --ink: #242114;
+  --muted: #5D563C;
+  --line: rgba(140, 119, 15, 0.18);
+}
 
-  @import url('https://fonts.googleapis.com/css2?family=Acme&display=swap');
-
-
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
-  background: #D6F4E2;
-  color: #26613D;
-  font-family: 'Acme', sans-serif;
-  font-size: 17px;
-  font-weight: lighter
-}
-
-a {
-  font-family: 'Roboto', sans-serif;
-  text-decoration: none;
-  color: #16A850;
-  font-weight: 600;
-  font-size: 35px;
-}
-
-a:hover {
-  transform: scale(2.2);
-  color: #1DDB69;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-h2 {
-  color: #7ECE90;
-  font-size: 25px;
-  font-weight: lighter;
-  font-weight: 500;
-  text-align: center;
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 15% -5%, rgba(166, 106, 13, 0.18), transparent 60%),
+    radial-gradient(700px 380px at 90% 10%, rgba(88, 122, 20, 0.14), transparent 55%),
+    var(--cream);
 }
 
 .container {
-  width: 500px;
-  margin: auto;
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
 }
 
+
+.card-white::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(166, 106, 13, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.card-white:hover::before {
+  opacity: 1;
+}
 .card-white {
-  background-color: #ffffff;
-  padding: 30px;
-  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.967);
-  border-radius: 4px;
-  margin: 20px 0px;
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 32px 28px;
   text-align: center;
+  box-shadow:
+    0 1px 2px rgba(36, 33, 20, 0.04),
+    0 18px 40px -18px rgba(107, 86, 8, 0.28);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
-ul {
+
+.card-white:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 10px rgba(36, 33, 20, 0.05),
+    0 24px 48px -18px rgba(107, 86, 8, 0.34);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bronze);
+  margin-bottom: 18px;
+}
+
+/* Foto con anillo dorado y leve zoom */
+.img-circle {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
   display: block;
-  list-style-type: disc;
-  margin-block-start:  0em;
-  margin-block-end: 0em;
-  margin-inline-start: 0px;
-  margin-inline-end: 0px;
-  padding-inline-start: px;
+  margin: 18px auto 20px;
+  border: 3px solid var(--gold);
+  box-shadow:
+    0 0 0 6px rgba(140, 119, 15, 0.14),
+    0 14px 28px -10px rgba(107, 86, 8, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
-.list-inline {
-  list-style: none;
-  display: inline-block;
-  padding: 0px 20px;
-  padding-left: 0px;
-  }
 
+.img-circle:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow:
+    0 0 0 8px rgba(166, 106, 13, 0.22),
+    0 20px 36px -10px rgba(107, 86, 8, 0.55);
+}
 
+p {
+  margin: 0 auto 24px;
+  max-width: 46ch;
+  color: var(--muted);
+}
 
-.botonmurano{
-  background-color: #26613D;
-  color: white;
-  padding: 10px 30px;
-  border-radius: 20px;
-  border: dotted
+/* Botón principal */
+.botonmurano {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 22px -8px rgba(140, 119, 15, 0.65);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
 }
 
 .botonmurano:hover {
-  transform: scale(1.1)
-}
-.text-center {
-  text-align: center;
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 28px -8px rgba(166, 106, 13, 0.75);
 }
 
-.img-circle {
-  border-radius: 50%;
+.botonmurano:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Lista de íconos */
+.list-inline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.list-inline li {
+  display: inline-flex;
+}
+
+.list-inline a {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: var(--bronze);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  font-size: 1.55rem;
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
+}
+
+.list-inline a i {
+  transition: filter 0.25s ease;
+}
+
+.list-inline a:hover {
+  transform: translateY(-5px) scale(1.14);
+  color: #FFFFFF;
+  background: linear-gradient(145deg, var(--gold), var(--olive));
+  border-color: transparent;
+  box-shadow: 0 14px 24px -8px rgba(107, 86, 8, 0.55);
+}
+
+.list-inline a:hover i {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.list-inline a:focus-visible,
+.botonmurano:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.text-center {
+  text-align: center;
 }
